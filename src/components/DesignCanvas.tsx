@@ -1,10 +1,12 @@
 "use client";
 
+import { ArrowRightIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { ui } from "@/content/site";
 import { DURATION, EASE, MOTION_OK, gsap, reducedMotion, useGSAP } from "./motion";
-import { subtleLink } from "./ui";
+import { card, subtleLink } from "./ui";
 
 // The first frame leads. Below sm it is the only frame: at that width the other two would be too
 // small to read. From sm it takes two of three columns with the others stacked beside it, slightly
@@ -23,10 +25,10 @@ function SelectionBox({ badge }: { badge?: string }) {
   return (
     <>
       {handles.map((pos) => (
-        <span key={pos} className={`absolute size-2 border border-fg bg-card ${pos}`} />
+        <span key={pos} className={`absolute size-2 border border-accent bg-card ${pos}`} />
       ))}
       {badge && (
-        <span className="selection-badge absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-sm bg-inverse px-1.5 py-0.5 font-mono text-label-12 text-on-inverse">
+        <span className="selection-badge absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-sm bg-accent px-1.5 py-0.5 font-mono text-label-12 text-page">
           {badge}
         </span>
       )}
@@ -34,14 +36,15 @@ function SelectionBox({ badge }: { badge?: string }) {
   );
 }
 
-// Sections of the Khan Academy home page redesign, shown as frames on a design canvas.
+// Sections of the Khan Academy home page redesign, shown as frames on a design canvas in the Work
+// section, below the case studies.
 // Server HTML draws a selection box per frame (works without JavaScript). Once hydrated, a single
 // box glides to the hovered frame and back to the selected one, and on fine pointers the frame layer
 // pans slightly with the cursor. On load the selection is dragged out over the lead frame, as if
 // the frame had just been drawn (the frames themselves never animate). The canvas follows the page theme (a dark canvas in dark mode,
 // as in a design tool); the frames themselves are always the light designs.
-export function HeroCanvas() {
-  const c = ui.hero.canvas;
+export function DesignCanvas() {
+  const c = ui.projects.concept;
   const selected = c.frames.findIndex((f) => f.selected);
   const [active, setActive] = useState(selected);
   const [enhanced, setEnhanced] = useState(false);
@@ -78,7 +81,11 @@ export function HeroCanvas() {
         const el = box.current;
         if (!el) return;
         gsap
-          .timeline({ delay: 0.2, onComplete: () => place(activeRef.current, false) })
+          .timeline({
+            delay: 0.2,
+            scrollTrigger: { trigger: canvas.current, start: "top 75%", once: true },
+            onComplete: () => place(activeRef.current, false),
+          })
           .fromTo(
             el,
             { width: 0, height: 0, opacity: 0 },
@@ -125,9 +132,11 @@ export function HeroCanvas() {
   const external = { href: c.href, target: "_blank", rel: "noopener noreferrer" };
 
   return (
-    <figure className="order-2 border-t border-line lg:order-3 lg:col-span-12">
+    <figure data-reveal className={`${card} mt-4 overflow-hidden sm:mt-6`}>
       <div ref={canvas} className="design-canvas overflow-hidden px-6 pb-12 pt-5 sm:px-10 sm:pb-16">
-        <p className="font-mono text-label-12 text-fg-secondary">{c.page}</p>
+        <p className="font-mono text-label-12 text-fg-secondary">
+          <span className="text-accent">{c.eyebrow}</span> · {c.page}
+        </p>
         <ul
           ref={list}
           onPointerLeave={() => focus(selected)}
@@ -158,16 +167,15 @@ export function HeroCanvas() {
                     height={frame.height}
                     alt={frame.alt}
                     sizes={frameSizes[i]}
-                    // The side frames are hidden on phones; lazy keeps them from being downloaded there.
-                    loading={i === 0 ? "eager" : "lazy"}
-                    fetchPriority={i === 0 ? "high" : undefined}
+                    // Below the fold: every frame loads lazily (the side frames are hidden on phones).
+                    loading="lazy"
                     // Dark theme: the white-backed frames are dimmed slightly so they do not glare.
                     className="h-auto w-full shadow-small dark:brightness-90"
                   />
                   {!enhanced && (
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute -inset-px border border-fg ${
+                      className={`pointer-events-none absolute -inset-px border border-accent ${
                         frame.selected ? "" : "opacity-0 group-hover:opacity-100"
                       }`}
                     >
@@ -182,7 +190,7 @@ export function HeroCanvas() {
           <span
             ref={box}
             aria-hidden="true"
-            className={`pointer-events-none absolute left-0 top-0 -m-px box-content border border-fg ${enhanced ? "" : "invisible"}`}
+            className={`pointer-events-none absolute left-0 top-0 -m-px box-content border border-accent ${enhanced ? "" : "invisible"}`}
           >
             <SelectionBox badge={size(c.frames[active])} />
           </span>
@@ -191,7 +199,7 @@ export function HeroCanvas() {
       <figcaption className="flex flex-wrap items-center justify-between gap-x-4 border-t border-line px-6 py-2 sm:px-8">
         <span className="py-2 text-label-13 text-fg-secondary">{c.caption}</span>
         <a {...external} className={`${subtleLink} gap-1`}>
-          {c.linkLabel} <span aria-hidden="true">→</span>
+          {c.linkLabel} <PikaIcon icon={ArrowRightIcon} size={16} />
           <span className="sr-only">{ui.newTab}</span>
         </a>
       </figcaption>

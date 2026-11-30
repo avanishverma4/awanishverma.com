@@ -1,5 +1,7 @@
 "use client";
 
+import { BurgerMenuThreeIcon, MultipleCrossCancelIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DURATION, EASE, gsap, reducedMotion } from "./motion";
 
@@ -61,9 +63,7 @@ export function MobileMenu({
       }}
     >
       <summary aria-label={open ? closeLabel : openLabel} className={summaryClassName}>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} />
-        </svg>
+        <PikaIcon icon={open ? MultipleCrossCancelIcon : BurgerMenuThreeIcon} size={20} />
       </summary>
       {children}
     </details>

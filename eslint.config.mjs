@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored Stageshow kit (from .claude/skills/stageshow/kit), kept as published so it can be updated.
+    "src/stageshow/**",
+    ".claude/**",
   ]),
 ]);
 

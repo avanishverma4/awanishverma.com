@@ -1,5 +1,7 @@
 "use client";
 
+import { ChevronDownIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
 import { useState } from "react";
 import type { Skill } from "@/content/site";
 import { subtleLink } from "./ui";
@@ -32,9 +34,7 @@ export function SkillList({ id, group, skills, columns, showLabel, hideLabel }: 
       >
         {open ? hideLabel : showLabel}
         <span className="sr-only">: {group}</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className={`ml-auto size-4 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
+        <PikaIcon icon={ChevronDownIcon} size={16} className={`ml-auto transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
       </button>
     </>
   );

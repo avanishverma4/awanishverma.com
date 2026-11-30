@@ -1,40 +1,37 @@
+import { ArrowRightIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { projects, ui, type Project } from "@/content/site";
-import { badge, interactiveCard } from "./ui";
+import { moreProjectIds, projects, ui, type Project } from "@/content/site";
+import { DesignCanvas } from "./DesignCanvas";
+import { badge, eyebrow, interactiveCard } from "./ui";
 
 export const workPath = (project: Project) => `/work/${project.slug}`;
 export const workIndex = (project: Project) => String(projects.indexOf(project) + 1).padStart(2, "0");
 
-type Variant = "feature" | "banner" | "standard";
+type Variant = "feature" | "wide" | "standard";
 
-// Bento tiles (lg: 6 columns). DOCTO leads as a 4×2 feature; the Food Delivery App and XpertOnline
-// stack beside it; the other six form two rows of three.
-// Below lg there are 2 columns: the feature and the two banners (the Food Delivery App and
-// i2i CONNECT) span both, and the other six pair up.
-// Below sm those six are small tiles (cover, number, title, category), so nine full cards do not
-// make the section several screens long; the tagline is on the case study page.
+// Bento tiles for the four design case studies (lg: 6 columns). DOCTO leads as a 4×2 feature with
+// XpertOnline and the Academy of Dental Excellence stacked beside it; i2i CONNECT runs the full width
+// below as a wide row, image beside text.
+// Below lg there are 2 columns: the feature and the wide row span both (image above text), and the
+// other two pair up. Below sm those two are small tiles (cover, number, title, category).
 const bentoLayout: Record<string, { tile: string; variant: Variant }> = {
   "project-4": { tile: "col-span-2 lg:col-span-4 lg:row-span-2", variant: "feature" },
-  "project-11": { tile: "col-span-2", variant: "banner" },
   "project-1": { tile: "lg:col-span-2", variant: "standard" },
-  "project-12": { tile: "lg:col-span-2", variant: "standard" },
-  "project-9": { tile: "lg:col-span-2", variant: "standard" },
   "project-5": { tile: "lg:col-span-2", variant: "standard" },
-  "project-10": { tile: "col-span-2", variant: "banner" },
-  "project-6": { tile: "lg:col-span-2", variant: "standard" },
-  "project-7": { tile: "lg:col-span-2", variant: "standard" },
+  "project-10": { tile: "col-span-2 lg:col-span-6", variant: "wide" },
 };
 
 const imageFrame: Record<Variant, string> = {
   feature: "aspect-[16/10] lg:aspect-auto lg:min-h-80 lg:flex-1",
-  banner: "aspect-[16/10] sm:max-lg:aspect-[2/1]",
+  wide: "aspect-[16/10] sm:aspect-[2/1] lg:aspect-auto lg:min-h-72 lg:w-7/12 lg:shrink-0 lg:border-b-0 lg:border-r",
   standard: "aspect-[16/10]",
 };
 
 const imageSizes: Record<Variant, string> = {
   feature: "(min-width: 1024px) 760px, (min-width: 640px) 100vw, 100vw",
-  banner: "(min-width: 1024px) 380px, (min-width: 640px) 100vw, 100vw",
+  wide: "(min-width: 1024px) 680px, 100vw",
   standard: "(min-width: 1024px) 380px, 50vw",
 };
 
@@ -48,7 +45,7 @@ function ProjectCard({ project, variant }: { project: Project; variant: Variant 
       href={workPath(project)}
       data-hover="card"
       aria-label={`${t.openCaseStudy}${project.title}`}
-      className={`${interactiveCard} group flex h-full w-full flex-col overflow-hidden text-left`}
+      className={`${interactiveCard} group flex h-full w-full flex-col overflow-hidden text-left ${variant === "wide" ? "lg:flex-row" : ""}`}
     >
       <span className={`relative block w-full overflow-hidden border-b border-line bg-media ${imageFrame[variant]}`}>
         <Image
@@ -63,12 +60,12 @@ function ProjectCard({ project, variant }: { project: Project; variant: Variant 
         />
       </span>
       {/* In the feature tile only the image grows to fill the two rows; elsewhere the text block does. */}
-      <span className={`flex flex-col gap-2 ${variant === "feature" ? "p-6" : "flex-1 p-5"} ${small ? "max-sm:gap-1 max-sm:p-3" : ""}`}>
+      <span className={`flex flex-col gap-2 ${variant === "feature" ? "p-6" : variant === "wide" ? "flex-1 p-5 lg:p-8" : "flex-1 p-5"} ${small ? "max-sm:gap-1 max-sm:p-3" : ""}`}>
         <span className="font-mono text-label-12 text-fg-secondary">{workIndex(project)}</span>
-        <span className={`text-balance ${variant === "feature" ? "text-heading-24" : "text-heading-20"} ${small ? "max-sm:text-heading-16" : ""}`}>{project.title}</span>
+        <span className={`font-display text-balance ${variant === "feature" ? "text-heading-24" : "text-heading-20"} ${small ? "max-sm:text-heading-16" : ""}`}>{project.title}</span>
         {/* A small tile has no room for the tagline; the case study opens with it. */}
         <span className={`text-copy-14 text-fg-secondary ${small ? "max-sm:hidden" : ""}`}>{project.tagline}</span>
-        {variant === "feature" && (
+        {(variant === "feature" || variant === "wide") && (
           <span className="flex flex-wrap gap-2 pt-1">
             {project.techStack.map((tech) => (
               <span key={tech} className={badge}>
@@ -84,7 +81,7 @@ function ProjectCard({ project, variant }: { project: Project; variant: Variant 
           <span className="inline-flex items-center gap-1 text-label-13 font-medium text-fg">
             {/* A small tile keeps the arrow only. */}
             <span className={small ? "max-sm:hidden" : ""}>{t.viewCaseStudy}</span>
-            <span aria-hidden="true" data-hover-arrow className="inline-block">→</span>
+            <PikaIcon icon={ArrowRightIcon} size={16} data-hover-arrow className="text-accent" />
           </span>
         </span>
       </span>
@@ -92,14 +89,54 @@ function ProjectCard({ project, variant }: { project: Project; variant: Variant 
   );
 }
 
+const featured = projects.filter((p) => !moreProjectIds.includes(p.id));
+const more = projects.filter((p) => moreProjectIds.includes(p.id));
+
+// Data analysis and small tools: one compact row each, text only, so their screenshots (terminals,
+// dark utilities) do not compete with the design case studies above. Each still opens its case study.
+function MoreList() {
+  const t = ui.projects;
+  return (
+    <div data-reveal className="mt-12 sm:mt-16">
+      <h3 id="more-heading" className={eyebrow}>
+        <span className="text-accent">{t.more.eyebrow}</span> · {t.more.heading}
+      </h3>
+      <ul aria-labelledby="more-heading" className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4">
+        {more.map((project) => (
+          <li key={project.id}>
+            <Link
+              href={workPath(project)}
+              data-hover="card"
+              aria-label={`${t.openCaseStudy}${project.title}`}
+              className={`${interactiveCard} group flex h-full items-start gap-4 p-4 sm:p-5`}
+            >
+              <span className="font-mono text-label-12 text-fg-secondary">{workIndex(project)}</span>
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <span className="text-heading-16">{project.title}</span>
+                <span className="text-copy-14 text-fg-secondary">{project.tagline}</span>
+                <span className="mt-1 font-mono text-label-12 text-fg-secondary">{project.category}</span>
+              </span>
+              <PikaIcon icon={ArrowRightIcon} size={16} data-hover-arrow className="mt-0.5 shrink-0 text-accent" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function ProjectGrid() {
   return (
-    <ul data-card-reveal className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
-      {projects.map((project) => (
-        <li key={project.id} className={bentoLayout[project.id]?.tile}>
-          <ProjectCard project={project} variant={bentoLayout[project.id]?.variant ?? "standard"} />
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul data-card-reveal className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
+        {featured.map((project) => (
+          <li key={project.id} className={bentoLayout[project.id]?.tile}>
+            <ProjectCard project={project} variant={bentoLayout[project.id]?.variant ?? "standard"} />
+          </li>
+        ))}
+      </ul>
+      <DesignCanvas />
+      <MoreList />
+    </>
   );
 }

@@ -31,6 +31,8 @@
   --gray-900: #4d4d4d;
   --gray-1000: #171717;
   --green-700: #45a557;
+  --accent: #3949ab;
+  --accent-soft: #e8eaf6;
   --card: #fafafa;
   --raised: #fafafa;
   --shadow-color: #0000000a;
@@ -52,6 +54,8 @@
   --gray-900: #a3a3a3;
   --gray-1000: #e6e6e6;
   --green-700: #45a557;
+  --accent: #9fa8da;
+  --accent-soft: #1f2238;
   --card: #191919;
   --raised: #1f1f1f;
   --shadow-color: #00000066;
@@ -73,6 +77,8 @@
     --gray-600: #a3a3a3;
     --gray-900: #4d4d4d;
     --gray-1000: #171717;
+    --accent: #3949ab;
+    --accent-soft: #e8eaf6;
     --card: #fafafa;
     --raised: #fafafa;
     --shadow-color: #0000000a;
@@ -81,9 +87,9 @@
 }
 
 @theme inline {
-  /* Fonts: Geist Sans and Geist Mono, loaded with next/font in layout.tsx. */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Fonts: Mona Sans and Monaspace Neon, loaded with next/font in app/fonts.ts. */
+  --font-sans: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-monaspace-neon), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Surfaces */
   --color-page: var(--background-100);
@@ -112,11 +118,17 @@
   /* Status: green-700 for the "available" dot */
   --color-success: var(--green-700);
 
+  /* The one accent: indigo from the DOCTO design system (primary blue 60 on light, 20 on dark),
+     so the site and its lead case study share a colour. Used sparingly: section indexes, the
+     canvas selection, link underlines on hover, focus rings, and text selection. Never for fills
+     of large areas or for primary buttons, which stay black and white. */
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
   /* Fixed white backing for screenshots exported on white, in both themes */
   --color-media: #fff;
 
-  /* Inverted high-contrast fill for primary actions (Geist primary button). The palette is
-     black and white only: emphasis comes from this fill and from text-fg, not an accent hue. */
+  /* Inverted high-contrast fill for primary actions (Geist primary button). */
   --color-inverse: var(--gray-1000);
   --color-on-inverse: var(--background-100);
 }
@@ -143,35 +155,35 @@
      so text follows the reader's browser font-size setting. */
   --text-heading-56: 3.5rem;
   --text-heading-56--line-height: 3.5rem;
-  --text-heading-56--letter-spacing: -0.06em;
+  --text-heading-56--letter-spacing: -0.035em;
   --text-heading-56--font-weight: 600;
   --text-heading-48: 3rem;
   --text-heading-48--line-height: 3.5rem;
-  --text-heading-48--letter-spacing: -0.06em;
+  --text-heading-48--letter-spacing: -0.035em;
   --text-heading-48--font-weight: 600;
   --text-heading-40: 2.5rem;
   --text-heading-40--line-height: 3rem;
-  --text-heading-40--letter-spacing: -0.06em;
+  --text-heading-40--letter-spacing: -0.03em;
   --text-heading-40--font-weight: 600;
   --text-heading-32: 2rem;
   --text-heading-32--line-height: 2.5rem;
-  --text-heading-32--letter-spacing: -0.04em;
+  --text-heading-32--letter-spacing: -0.025em;
   --text-heading-32--font-weight: 600;
   --text-heading-24: 1.5rem;
   --text-heading-24--line-height: 2rem;
-  --text-heading-24--letter-spacing: -0.04em;
+  --text-heading-24--letter-spacing: -0.02em;
   --text-heading-24--font-weight: 600;
   --text-heading-20: 1.25rem;
   --text-heading-20--line-height: 1.625rem;
-  --text-heading-20--letter-spacing: -0.02em;
+  --text-heading-20--letter-spacing: -0.01em;
   --text-heading-20--font-weight: 600;
   --text-heading-16: 1rem;
   --text-heading-16--line-height: 1.5rem;
-  --text-heading-16--letter-spacing: -0.02em;
+  --text-heading-16--letter-spacing: -0.005em;
   --text-heading-16--font-weight: 600;
   --text-heading-14: 0.875rem;
   --text-heading-14--line-height: 1.25rem;
-  --text-heading-14--letter-spacing: -0.02em;
+  --text-heading-14--letter-spacing: 0em;
   --text-heading-14--font-weight: 600;
   --text-copy-20: 1.25rem;
   --text-copy-20--line-height: 2.25rem;
@@ -222,13 +234,30 @@ body {
   color: var(--gray-1000);
 }
 
-/* Focus: 2px ring in the text colour (black on light, white on dark), offset from the element. */
+/* Focus: 2px ring in the accent, offset from the element. */
 :focus-visible {
-  outline: 2px solid var(--gray-1000);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* Hero design canvas: a design tool's page with a faint dot grid, in the current theme. */
+::selection {
+  background: var(--accent);
+  color: var(--background-100);
+}
+
+/* Display headings (the name, section and case study titles) use Mona Sans' semi-expanded width,
+   the site's typographic signature; body copy stays at normal width. */
+.font-display {
+  font-variation-settings: "wdth" 112.5;
+}
+
+/* Monaspace Neon for figures that sit in columns (years, dates, indexes). */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Design canvas (the Khan Academy frames and the DOCTO stage): a design tool's page with a faint
+   dot grid, in the current theme. */
 .design-canvas {
   background-color: var(--gray-100);
   background-image: radial-gradient(circle, var(--gray-500) 1px, transparent 1.25px);
@@ -328,7 +357,7 @@ dialog[open]::backdrop {
 }
 
 @media print {
-  /* Paper is white and browsers drop backgrounds, so print always uses Geist's white light scale,
+  /* Paper is white and browsers drop backgrounds, so print always uses the white light scale,
      in both themes and inside .theme-light. */
   :root,
   .dark,
@@ -343,6 +372,8 @@ dialog[open]::backdrop {
     --gray-600: #a8a8a8;
     --gray-900: #4d4d4d;
     --gray-1000: #171717;
+    --accent: #3949ab;
+    --accent-soft: #e8eaf6;
     --card: #fff;
     --raised: #fff;
     color-scheme: light;

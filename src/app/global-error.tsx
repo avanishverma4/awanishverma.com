@@ -1,13 +1,11 @@
 "use client";
 
-import { Geist, Geist_Mono } from "next/font/google";
+import { fontVariables } from "./fonts";
 import { useSyncExternalStore } from "react";
 import { button, eyebrow } from "@/components/ui";
 import { themeStorageKey, ui } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 // Same rule as the theme script in layout.tsx, which does not run here.
 function prefersDark() {
@@ -25,7 +23,7 @@ export default function GlobalError({ retry }: { error: Error & { digest?: strin
   const t = ui.globalError;
   const dark = useSyncExternalStore(() => () => {}, prefersDark, () => false);
   return (
-    <html lang="en" className={`${dark ? "dark" : ""} ${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${dark ? "dark" : ""} ${fontVariables}`}>
       <body className="font-sans antialiased">
         <title>{t.title}</title>
         <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center px-4 py-16 sm:px-6">

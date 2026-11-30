@@ -78,8 +78,9 @@ export const profile = {
   "instagram": "https://www.instagram.com/avanishverma4"
 };
 
-// Order is the Work section order: DOCTO first as the featured bento tile, then the Food Delivery
-// App. The CV lists the projects named in cvProjectIds, below the list.
+// Order is the Work section order and the case study numbering. The first four are the design case
+// studies in the bento grid, DOCTO first as the featured tile; the rest (data analysis and small
+// tools) are listed under "Also built" (moreProjectIds). The CV lists the projects in cvProjectIds.
 export const projects: Project[] = [
   {
     "id": "project-4",
@@ -89,14 +90,23 @@ export const projects: Project[] = [
     "category": "UI/UX & Product Design",
     "cover": {"src": "/images/projects/docto-cover.jpg", "width": 1260, "height": 750, "alt": "DOCTO cover: angled phone screens including the doctor home, login, patient information, and splash screens."},
     "gallery": [{"src": "/images/projects/docto-cover.jpg", "width": 1260, "height": 750, "alt": "DOCTO cover: angled phone screens including the doctor home, login, patient information, and splash screens."}, {"src": "/images/projects/docto-screens.jpg", "width": 1600, "height": 877, "alt": "Four DOCTO screens: Today's appointment, Patient information with appointments and prescriptions, Missed appointment, and search results."}, {"src": "/images/projects/docto-colors.jpg", "width": 1440, "height": 1509, "alt": "DOCTO design system colour page: primary blue, secondary red, grey, and alert colour scales with hex values."}],
-    "description": "A comprehensive healthcare UI/UX case study featuring dual-role interfaces for medical professionals and patients, electronic health record (EHR) management, and telehealth consultations.",
-    "overview": "Designed to bridge communication between healthcare providers and patients. Focused on high legibility, HIPAA-compliant design patterns, empathetic color palettes, and clear appointment scheduling workflows.",
+    "description": "A healthcare UI/UX case study with interfaces for both doctors and patients: appointment booking and scheduling, patient records, and prescriptions.",
+    "overview": "Designed to bridge communication between healthcare providers and patients. Focused on high legibility, calm colour, and clear appointment scheduling workflows.",
+    "problem": "A doctor’s day is a list of appointments: who is next, who missed a slot, whose prescription needs writing. DOCTO is built around that list, so a doctor can act on a visit, open a patient’s history, and get back to the day without hunting through menus.",
+    "role": "Designed the app’s flows, screens, and colour system in Figma.",
+    "process": [
+      "Sign in: a phone number and a one-time password, so a doctor has no new password to remember.",
+      "Today’s appointments: every patient row keeps its three actions in the same place, complete in green, reschedule in yellow, and cancel in red, so a visit can be handled without opening the record.",
+      "Patient information: contact details, appointments as colour-coded cards (upcoming, missed, completed), and prescriptions filed by date.",
+      "Missed appointments grouped by today, yesterday, and last week, and a search that lists matching patients as the name is typed.",
+      "Colour system: a primary blue and a secondary red in six steps each, greys for titles, body text, and backgrounds, and green, yellow, and red alerts, each with a soft tint for card backgrounds."
+    ],
     "methods": ["Healthcare UX Patterns", "Figma Wireframing", "Dual Persona Architecture", "Accessible Medical Dashboards"],
     "keyFeatures": [
       "Patient portal for friction-free specialist search and instant slot booking",
       "Doctor clinical dashboard with patient vitals, medical history, and a prescription generator",
-      "Secure video consultation call interface with real-time note-taking",
-      "Lab report viewer with intuitive chart visualizations of health parameters"
+      "Appointment list with complete, reschedule, and cancel on every patient row",
+      "Patient record with colour-coded appointments (upcoming, missed, completed) and prescriptions by date"
     ],
     "techStack": [
       "Healthcare UI/UX",
@@ -106,32 +116,6 @@ export const projects: Project[] = [
       "User Research"
     ],
     "liveUrl": "https://www.behance.net/gallery/221640093/Doctor-Patient-Management-App"
-  },
-  {
-    "id": "project-11",
-    "slug": "food-delivery-app",
-    "title": "Food Delivery App",
-    "tagline": "Mobile food ordering app UI: browse by category, open a dish, manage the cart, and reorder from order history.",
-    "category": "Mobile & Web Apps",
-    "cover": {"src": "/images/projects/food-cover.jpg", "width": 1600, "height": 1000, "alt": "Three Food Delivery App screens: the home screen with search, categories, and burger cards; the Vegetable Burger dish page with an Add to Cart button; and the cart with a total and a Checkout button."},
-    "gallery": [{"src": "/images/projects/food-cover.jpg", "width": 1600, "height": 1000, "alt": "Three Food Delivery App screens: the home screen with search, categories, and burger cards; the Vegetable Burger dish page with an Add to Cart button; and the cart with a total and a Checkout button."}, {"src": "/images/projects/food-screens-1.jpg", "width": 1760, "height": 900, "alt": "Four Food Delivery App screens: onboarding with the headline \"Good Food For Good Mood\", the home screen, the Vegetable Burger dish page, and the cart."}, {"src": "/images/projects/food-screens-2.jpg", "width": 1760, "height": 900, "alt": "Three Food Delivery App screens: Saved dishes, Order History with Completed and Ongoing tabs, and Settings with the profile and account links."}],
-    "team": "Published on Behance with multiple owners.",
-    "description": "Three more screens cover what happens around an order: saved dishes, order history with completed and ongoing tabs, and account settings.",
-    "overview": "A food delivery app designed as seven iPhone-size screens (375 × 812). The flow runs from an onboarding screen to a home screen with search, food categories, and a grid of burgers, then to a dish page, the cart, and checkout.",
-    "approach": "Designed in Figma.",
-    "methods": ["UI/UX", "App Design", "Mobile UI"],
-    "keyFeatures": [
-      "Home screen with search, a category row, and dish cards with a price, a save heart, and an add button",
-      "Dish page with a large photo, a quantity stepper, delivery fee, delivery time, rating, and an Add to Cart button",
-      "Cart with quantity controls on every item and a subtotal, shipping, and total summary above Checkout",
-      "Order history with Completed and Ongoing tabs and an Order Again link on every past order"
-    ],
-    "techStack": [
-      "Mobile UI/UX",
-      "App Design",
-      "Figma"
-    ],
-    "liveUrl": "https://www.behance.net/gallery/179559893/Food-Delivery-App"
   },
   {
     "id": "project-1",
@@ -145,6 +129,19 @@ export const projects: Project[] = [
     "team": "Designed with a team.",
     "description": "End-to-end UI/UX design case study for an intelligent conversational AI chatbot interface, optimizing response legibility, prompt quick-actions, and multi-turn dialogue UX.",
     "overview": "Designed and prototyped XpertOnline Chatbot to streamline automated support and AI assistance. Focused on reducing friction in complex workflows, designing visual state indicators for streaming responses, and creating intuitive follow-up prompts.",
+    "problem": "Patients reading a lab report or getting ready for a consultation have questions a clinic cannot answer one by one. The XpertOnline bot answers them in chat, so every reply has to be short enough to act on and calm enough not to alarm.",
+    "role": "Conversation flows, chat screens, and usability testing, designed with a team at i2i TeleSolutions.",
+    "process": [
+      "Use cases: each conversation written as the steps the bot and the user take, for example a pre-consultation checklist and understanding a lab test report.",
+      "Screens: an Android chat in dark mode, the bot’s avatar on each message, a typing indicator while it answers, and an offer to explain in English, Hindi, or Marathi.",
+      "Testing: users went through each use case, and the report records what the conversation covered and what users said.",
+      "Refined wireframes: a message that listed the documents to bring and asked about fasting in one go was split into two, so users answer one question at a time."
+    ],
+    "findings": [
+      "Users valued the reassurance about a slightly low haemoglobin result, but wanted to skip explanations they already understood.",
+      "Some users did not read “haemoglobin slightly low” as non-urgent; a calm, supportive line helped.",
+      "Two questions in one message raised the cognitive load; one question per message matched how users process information."
+    ],
     "methods": ["User Flow Mapping", "Figma Interactive Components", "Conversation UI Patterns", "Design Tokens", "Accessibility Contrast Validation"],
     "keyFeatures": [
       "Conversational UI with dynamic typing states and structured response cards",
@@ -160,6 +157,75 @@ export const projects: Project[] = [
       "Interaction Design"
     ],
     "liveUrl": "https://www.behance.net/gallery/231083459/XpertOnline-Chatbot"
+  },
+  {
+    "id": "project-5",
+    "slug": "academy-of-dental-excellence",
+    "experienceId": "exp-2",
+    "title": "Academy of Dental Excellence",
+    "tagline": "Dental education web platform: postgraduate programmes, their faculty, and course registration.",
+    "category": "Mobile & Web Apps",
+    "cover": {"src": "/images/projects/dental-home.jpg", "width": 1440, "height": 900, "alt": "Academy of Dental Excellence home page: navigation and a Diploma and Master’s programme hero."},
+    "gallery": [{"src": "/images/projects/dental-home.jpg", "width": 1440, "height": 900, "alt": "Academy of Dental Excellence home page: navigation and a Diploma and Master’s programme hero."}, {"src": "/images/projects/dental-intro.jpg", "width": 1440, "height": 770, "alt": "Home page section: a 3D ADE logo beside the headline \"Transform your practice with ADE’s internationally recognised faculty and hands-on training\", a short paragraph, and a Discover our courses link."}, {"src": "/images/projects/dental-courses.jpg", "width": 1440, "height": 600, "alt": "Courses page: three course cards, two postgraduate diplomas leading to a master’s and one diploma, each with its faculty leads and a View details link."}],
+    "outcome": "Live production website.",
+    "description": "A production web platform for dental practitioners: postgraduate diplomas and a master's pathway with a university partner, hands-on training, and registration with payment.",
+    "overview": "Designed and developed the digital presence for Academy of Dental Excellence. Created a high-trust visual style, responsive course catalogs, and a simple event registration flow.",
+    "problem": "The academy offers postgraduate dental programmes to working dentists. The site has to earn their trust quickly, with who teaches and which university awards the qualification, and get a busy practitioner to the right course.",
+    "role": "UI & Graphic Designer at i2i TeleSolutions: redesigned the learning platform’s interface in Adobe XD and optimised its HTML, CSS, and JavaScript.",
+    "process": [
+      "Home: the programme and its university partner in the first screen, with a headline written for the busy general practitioner.",
+      "Introduction: the academy’s 3D logo beside one line on internationally recognised faculty and hands-on training, and a single link to the courses.",
+      "Courses: one card per programme, two postgraduate diplomas that lead to a master’s and one diploma, each naming its faculty leads."
+    ],
+    "methods": ["Web Architecture", "UI/UX Design", "Responsive Layouts", "SEO Optimization", "Conversion Design"],
+    "keyFeatures": [
+      "Home page that leads with the programme and its university partner",
+      "Course cards for two postgraduate diplomas leading to a master's and one diploma, each naming its faculty leads",
+      "Workshop registration with secure payment checkout"
+    ],
+    "techStack": [
+      "UI/UX Design",
+      "Web Development",
+      "Product Design",
+      "Tailwind CSS",
+      "Responsive Design"
+    ],
+    "liveUrl": "https://dentalexcellence.academy/"
+  },
+  {
+    "id": "project-10",
+    "slug": "i2i-connect-landing-page",
+    "experienceId": "exp-2",
+    "title": "i2i CONNECT Landing Page",
+    "tagline": "Landing page for i2i CONNECT, a cloud-based teleradiology reporting platform, built around one action: request a demo.",
+    "category": "Mobile & Web Apps",
+    "cover": {"src": "/images/projects/connect-home.jpg", "width": 1440, "height": 720, "alt": "i2i CONNECT landing page: a blue navigation bar, a hero photo of a brain scan with the headline \"Transforming Radiology Across Borders\" and a Subscribe now button, and the start of the About i2i CONNECT section."},
+    "gallery": [{"src": "/images/projects/connect-home.jpg", "width": 1440, "height": 720, "alt": "i2i CONNECT landing page: a blue navigation bar, a hero photo of a brain scan with the headline \"Transforming Radiology Across Borders\" and a Subscribe now button, and the start of the About i2i CONNECT section."}, {"src": "/images/projects/connect-services.jpg", "width": 1440, "height": 500, "alt": "About section: a paragraph describing the platform above four service points with icons: Experienced Radiologists, Secure & Standards Compliant, Amazing Service Timelines, and On Call Emergency Reporting."}],
+    "description": "The page runs in one scroll: a hero carousel with a Subscribe now button, a short explanation of the platform, four service points, and a three-field demo request form.",
+    "overview": "A single-page landing page for i2i CONNECT, a cloud-based tele-diagnostics platform where screening centres and clinics upload medical images and a panel of specialists reports on them remotely.",
+    "problem": "Screening centres and clinics without their own radiologists need to understand, in one visit, what i2i CONNECT does and whether to trust it with patient images. The page has one job: get them to request a demo.",
+    "role": "UI & Graphic Designer at i2i TeleSolutions: designed the page and built it in HTML, CSS, and Bootstrap.",
+    "process": [
+      "Promise: a brain-scan hero with one headline, “Transforming Radiology Across Borders”, and one button that jumps to the demo form.",
+      "Explain: the platform in a single paragraph, for readers who are not radiologists.",
+      "Reassure: four service points, experienced radiologists, security and standards, service timelines, and on-call emergency reporting.",
+      "Ask: a demo request form with three fields, name, email, and phone."
+    ],
+    "methods": ["Landing Page Design", "Single-Page Layout", "Lead Capture Form"],
+    "keyFeatures": [
+      "Hero carousel with one headline and a single call to action that jumps to the demo form",
+      "About section that explains the platform in one paragraph",
+      "Four service points with icons: radiologist expertise, compliance, service timelines, and on-call emergency reporting",
+      "Request a demo form with three fields: name, email, and phone number"
+    ],
+    "techStack": [
+      "Web Design",
+      "UI Design",
+      "HTML5",
+      "CSS3",
+      "Bootstrap"
+    ],
+    "liveUrl": "https://connect-henna-nine-32.vercel.app/"
   },
   {
     "id": "project-12",
@@ -251,61 +317,6 @@ export const projects: Project[] = [
     "githubUrl": "https://github.com/avanishverma4/data_analytics_SQL_1"
   },
   {
-    "id": "project-5",
-    "slug": "academy-of-dental-excellence",
-    "experienceId": "exp-2",
-    "title": "Academy of Dental Excellence",
-    "tagline": "Dental education web platform with course enrollment, clinical masterclasses, and a student portal.",
-    "category": "Mobile & Web Apps",
-    "cover": {"src": "/images/projects/dental-home.jpg", "width": 1440, "height": 900, "alt": "Academy of Dental Excellence home page: navigation and a Diploma and Master’s programme hero."},
-    "gallery": [{"src": "/images/projects/dental-home.jpg", "width": 1440, "height": 900, "alt": "Academy of Dental Excellence home page: navigation and a Diploma and Master’s programme hero."}, {"src": "/images/projects/dental-intro.jpg", "width": 1440, "height": 770, "alt": "Home page section: a 3D ADE logo beside the headline \"Transform your practice with ADE’s internationally recognised faculty and hands-on training\", a short paragraph, and a Discover our courses link."}, {"src": "/images/projects/dental-courses.jpg", "width": 1440, "height": 600, "alt": "Courses page: three course cards, two postgraduate diplomas leading to a master’s and one diploma, each with its faculty leads and a View details link."}],
-    "outcome": "Live production website: 15% faster load times and 20% higher course completion.",
-    "description": "A production web platform designed for dental practitioners offering advanced hands-on workshops, online certification courses, and clinical resource downloads.",
-    "overview": "Designed and developed the digital presence for Academy of Dental Excellence. Created a high-trust visual style, responsive course catalogs, and a simple event registration flow.",
-    "methods": ["Web Architecture", "UI/UX Design", "Responsive Layouts", "SEO Optimization", "Conversion Design"],
-    "keyFeatures": [
-      "Interactive course catalog with filtering by specialty (Endodontics, Implantology, Aesthetics)",
-      "Workshop registration with secure payment checkout",
-      "Video masterclass streaming interface with downloadable lecture notes",
-      "Faculty and speaker showcase with clinical credentials and past workshop galleries"
-    ],
-    "techStack": [
-      "UI/UX Design",
-      "Web Development",
-      "Product Design",
-      "Tailwind CSS",
-      "Responsive Design"
-    ],
-    "liveUrl": "https://dentalexcellence.academy/"
-  },
-  {
-    "id": "project-10",
-    "slug": "i2i-connect-landing-page",
-    "experienceId": "exp-2",
-    "title": "i2i CONNECT Landing Page",
-    "tagline": "Landing page for i2i CONNECT, a cloud-based teleradiology reporting platform, built around one action: request a demo.",
-    "category": "Mobile & Web Apps",
-    "cover": {"src": "/images/projects/connect-home.jpg", "width": 1440, "height": 720, "alt": "i2i CONNECT landing page: a blue navigation bar, a hero photo of a brain scan with the headline \"Transforming Radiology Across Borders\" and a Subscribe now button, and the start of the About i2i CONNECT section."},
-    "gallery": [{"src": "/images/projects/connect-home.jpg", "width": 1440, "height": 720, "alt": "i2i CONNECT landing page: a blue navigation bar, a hero photo of a brain scan with the headline \"Transforming Radiology Across Borders\" and a Subscribe now button, and the start of the About i2i CONNECT section."}, {"src": "/images/projects/connect-services.jpg", "width": 1440, "height": 500, "alt": "About section: a paragraph describing the platform above four service points with icons: Experienced Radiologists, Secure & Standards Compliant, Amazing Service Timelines, and On Call Emergency Reporting."}],
-    "description": "The page runs in one scroll: a hero carousel with a Subscribe now button, a short explanation of the platform, four service points, and a three-field demo request form.",
-    "overview": "A single-page landing page for i2i CONNECT, a cloud-based tele-diagnostics platform where screening centres and clinics upload medical images and a panel of specialists reports on them remotely.",
-    "methods": ["Landing Page Design", "Single-Page Layout", "Lead Capture Form"],
-    "keyFeatures": [
-      "Hero carousel with one headline and a single call to action that jumps to the demo form",
-      "About section that explains the platform in one paragraph",
-      "Four service points with icons: radiologist expertise, compliance, service timelines, and on-call emergency reporting",
-      "Request a demo form with three fields: name, email, and phone number"
-    ],
-    "techStack": [
-      "Web Design",
-      "UI Design",
-      "HTML5",
-      "CSS3",
-      "Bootstrap"
-    ],
-    "liveUrl": "https://connect-henna-nine-32.vercel.app/"
-  },
-  {
     "id": "project-6",
     "slug": "password-generator",
     "title": "Password Generator",
@@ -357,8 +368,10 @@ export const projects: Project[] = [
     ],
     "liveUrl": "https://jumblefix.vercel.app/"
   }
-
 ];
+
+// Projects listed compactly under "Also built", after the design case studies.
+export const moreProjectIds = ["project-12", "project-9", "project-6", "project-7"];
 
 // Projects shown in the CV, in this order: three design case studies, the Power BI dashboard, and the SQL analysis.
 export const cvProjectIds = ["project-4", "project-5", "project-1", "project-12", "project-9"];
@@ -373,8 +386,8 @@ export const experiences: Experience[] = [
     "current": true,
     "description": "Lead UX and UI for Acadlog India, an eLearning and government-jobs preparation platform, from first concept to live product.",
     "achievements": [
-      "Redesigned the website on a modern grid layout with accessible (WCAG) colour and type, lifting user engagement by 25%.",
-      "Designed a personalised dashboard with job alerts and dynamic filters, increasing user retention by 30%.",
+      "Redesigned the website on a modern grid layout with accessible (WCAG) colour and type.",
+      "Designed a personalised dashboard with job alerts and dynamic filters.",
       "Built mobile-first user flows, wireframes, and rapid low-fidelity prototypes in Figma, then refined them through usability testing and user feedback.",
       "Worked with developers on lazy-loading and Core Web Vitals so the responsive design performs well on every device."
     ],
@@ -418,10 +431,10 @@ export const experiences: Experience[] = [
     "current": false,
     "description": "Owned UI and visual design for telemedicine and tele-diagnostics products, including i2i CONNECT, XpertClinic, and the Academy of Dental Excellence platform.",
     "achievements": [
-      "Built a design system and UI kit that standardised components and cut turnaround on recurring design requests by 50%.",
-      "XpertClinic: led end-to-end UX for a doctor-patient app in Figma and Adobe XD, and reworked the information architecture so information retrieval became 25% faster.",
-      "Academy of Dental Excellence: redesigned the learning-platform UI in Adobe XD and optimised the HTML, CSS, and JavaScript, giving 15% faster load times and 20% higher course completion.",
-      "Rebuilt the product's visual identity, lifting engagement on core patient-facing screens by 30%.",
+      "Built a design system and UI kit that standardised components across products, so recurring design requests start from finished parts.",
+      "XpertClinic: led end-to-end UX for a doctor-patient app in Figma and Adobe XD, and reworked the information architecture so patient information is quicker to find.",
+      "Academy of Dental Excellence: redesigned the learning-platform UI in Adobe XD and optimised the HTML, CSS, and JavaScript so the pages load faster.",
+      "Rebuilt the product's visual identity across its core patient-facing screens.",
       "Designed 500+ digital and print assets (patient apps, clinical dashboards, campaigns) with consistent branding.",
       "Ran user research and usability tests with clinicians, product managers, and developers to turn care workflows into accessible, high-legibility interfaces."
     ],
@@ -444,9 +457,9 @@ export const experiences: Experience[] = [
     "current": false,
     "description": "Delivered UI/UX, web, and brand design for startup and SMB clients.",
     "achievements": [
-      "Delivered 15+ projects spanning responsive websites (including a matrimonial site), mobile UI, and brand identity.",
+      "Delivered responsive websites (including a matrimonial site), mobile UI, and brand identity for clients.",
       "Built interactive prototypes and ran user testing so clients could validate ideas before development.",
-      "Designed logos, flyers, and social-media graphics; targeted visuals lifted audience engagement by 5% in 3 months.",
+      "Designed logos, flyers, and social-media graphics for client campaigns.",
       "Retouched and improved product photography in Photoshop for consistent brand visuals."
     ],
     "skills": [
@@ -466,8 +479,8 @@ export const experiences: Experience[] = [
     "current": false,
     "description": "Branding and communication design for enterprise clients, from concept to print-ready and digital files.",
     "achievements": [
-      "Delivered branding and communication campaigns for enterprise clients across 50+ projects.",
-      "Built reusable templates and shared asset libraries that cut project turnaround by 10%.",
+      "Delivered branding and communication campaigns for enterprise clients.",
+      "Built reusable templates and shared asset libraries that shortened project turnaround.",
       "Produced print and digital collateral to pixel-accurate brand specifications, earning repeat enterprise engagements.",
       "Managed and mentored junior designers and kept branding consistent across client work."
     ],
@@ -530,26 +543,23 @@ export const certifications = [
 export const skillGroups: SkillGroup[] = [
   {
     name: "UI/UX Design",
-    scope: "Research, interaction design, visual design, and design systems for digital products.",
+    scope: "From research to the screens developers build from.",
     skills: [
-      { name: "Figma & Design Systems", detail: "Auto-Layout, Variables, Component Libraries, Tokens" },
-      { name: "User Research & Testing", detail: "User Journeys, Personas, Usability Audits, A/B Testing" },
-      { name: "Interaction Design & Wireframes", detail: "Information Architecture, User Flow, Low/High-Fi Prototypes" },
-      { name: "Visual Design & Typography", detail: "Fluid Scales, Grid Systems, Color Theory, Editorial Layouts" },
-      { name: "Micro-Interactions & Motion", detail: "Framer, Motion Specs, Interactive States, Micro-animations" },
-      { name: "Design Token Specification", detail: "W3C Token Standard, Figma Tokens, Multi-Brand Scaling" },
-      { name: "Component Library Specs", detail: "Headless UI, Accessible Primitives, Storybook Specs" },
-      { name: "Accessibility (WCAG 2.1 AA/AAA)", detail: "Color Contrast, Focus Management, Screen Reader Testing" },
-      { name: "Design-to-Code Pipeline", detail: "Figma API, Automated Sync, Token Export, Style Dictionary" },
+      { name: "Figma and design systems", detail: "Components, auto layout, variables, and design tokens" },
+      { name: "User research and testing", detail: "Interviews, personas, journey maps, and usability tests" },
+      { name: "Interaction design", detail: "Information architecture, user flows, wireframes, and prototypes" },
+      { name: "Visual design", detail: "Typography, grids, colour, and layout" },
+      { name: "Accessibility", detail: "WCAG colour contrast, focus order, and screen reader checks" },
+      { name: "Design handoff", detail: "Specs, component states, and working with developers" },
     ],
   },
   {
     name: "Frontend Development",
     scope: "Building and prototyping interfaces in code.",
     skills: [
-      { name: "React 19 / Next.js 16", detail: "App Router, Interactive UI Components, Responsive Layouts" },
-      { name: "Tailwind CSS v4 & Modern CSS", detail: "CSS Variables, Container Queries, 8pt Grid Systems" },
-      { name: "TypeScript & UI State", detail: "Typed Component Props, Clean State Architecture" },
+      { name: "React and Next.js", detail: "Responsive pages and interactive components" },
+      { name: "Tailwind CSS and CSS", detail: "Layout, theming, and motion" },
+      { name: "TypeScript", detail: "Typed components and state" },
     ],
   },
   {
@@ -600,7 +610,7 @@ export const nav = [
 ];
 
 export const socials = [
-  { label: "GitHub", href: profile.github, note: "Code and token pipelines" },
+  { label: "GitHub", href: profile.github, note: "Code and side projects" },
   { label: "LinkedIn", href: profile.linkedin, note: "Career and writing" },
   { label: "Behance", href: profile.behance, note: "Case studies" },
   { label: "Instagram", href: profile.instagram, note: "Interface shots" },
@@ -638,10 +648,28 @@ export const ui = {
     primaryCta: "View selected work",
     secondaryCta: "Open Behance profile",
     connect: "Connect",
-    // Hero canvas: three sections of the Khan Academy home page redesign, cropped at section
-    // boundaries from the 1600px-wide page on Awanish's Behance project and shown as frames on a canvas.
-    // The first frame is the large lead frame; the badge shows each frame's pixel size.
-    canvas: {
+    // Hero demo: an animated DOCTO screen (built with the Stageshow kit) from the DOCTO case study,
+    // in DOCTO's own colours. The names and times are the sample data on the real DOCTO screens.
+    demo: {
+      eyebrow: "Featured case study",
+      title: "DOCTO",
+      caption: "Doctor-patient app: appointments, patient records, and prescriptions in one place.",
+      href: "/work/doctor-patient-management-app",
+      linkLabel: "View case study",
+      label: "Animated preview of the DOCTO app: a doctor marks the 10 am appointment complete, then opens a patient's information with appointments and prescriptions.",
+    },
+  },
+  projects: {
+    index: "01",
+    eyebrow: "Selected work",
+    heading: "Case studies in healthcare, learning, and mobile.",
+    openCaseStudy: "Open case study: ",
+    viewCaseStudy: "View case study",
+    // The Khan Academy redesign, shown as frames on a design canvas below the case studies.
+    // Three sections of the home page, cropped at section boundaries from the 1600px-wide page on
+    // Awanish's Behance project. The first frame is the large lead frame; the badge shows each frame's pixel size.
+    concept: {
+      eyebrow: "Concept redesign",
       page: "Khan Academy Website Redesign / Home page",
       frames: [
         { name: "Hero", src: "/images/khan/hero.jpg", width: 1600, height: 884, selected: true, alt: "Khan Academy home page hero: the headline \"For every student, every classroom, real results\", Learners, Teachers, and Parents buttons, a photo of a child in an online class with study-time and progress cards, and a row of key supporter logos." },
@@ -654,14 +682,10 @@ export const ui = {
       title: "Khan Academy Website Redesign",
       href: "https://www.behance.net/gallery/186483775/Khan-Academy-Website-Redesign",
     },
-  },
-  projects: {
-    index: "01",
-    eyebrow: "Selected work",
-    heading: "Product, mobile, web, and data ",
-    headingEmphasis: "case studies",
-    openCaseStudy: "Open case study: ",
-    viewCaseStudy: "View case study",
+    more: {
+      eyebrow: "Also built",
+      heading: "Data analysis and small tools",
+    },
   },
   caseStudy: {
     label: "Case study",
@@ -683,14 +707,14 @@ export const ui = {
     viewBehance: "Open case study on Behance",
     viewLive: "Open live site",
     moreNavLabel: "More case studies",
+    onThisPage: "On this page",
     previous: "Previous",
     next: "Next",
   },
   experience: {
     index: "02",
     eyebrow: "Experience",
-    heading: "Roles and ",
-    headingEmphasis: "outcomes",
+    heading: `${totalExperience} of design, from print to product.`,
     current: "Current role.",
     // Shown in a role that has case studies (projects with its id as `experienceId`).
     caseStudies: "Case studies from this role:",
@@ -698,8 +722,7 @@ export const ui = {
   skills: {
     index: "03",
     eyebrow: "Skills",
-    heading: "Design, frontend, video, and ",
-    headingEmphasis: "data tools",
+    heading: "Tools I design and build with.",
     intro: `${uiuxExperience} of UI/UX design, from user research to design systems, plus the tools I use for frontend, video, data, and graphic design work.`,
     otherHeading: "Other tools",
     otherScope: "Video, data, and graphic design tools I use alongside design work.",
@@ -710,14 +733,12 @@ export const ui = {
   testimonials: {
     index: "04",
     eyebrow: "Testimonials",
-    heading: "Feedback from company ",
-    headingEmphasis: "leaders",
+    heading: "What leaders I’ve worked with say.",
   },
   contact: {
     index: "05",
     eyebrow: "Contact",
-    heading: "Email me about your ",
-    headingEmphasis: "project",
+    heading: "Tell me what you’re building.",
     intro:
       "I take on work where design decisions still matter: early product vision, systems that need structure, and teams that need direction. Tell me what you’re building and where it’s stuck. A paragraph is enough to start.",
     emailTitle: "Email",
@@ -817,6 +838,7 @@ export const ui = {
     siteName: `Awanish Verma — ${profile.title}`,
     imageAlt: `Awanish Verma, ${profile.title}`,
     twitter: "@awanishverma",
-    keywords: ["Awanish Verma", "Awanish Verma designer", "Awanish Verma portfolio", "Awanish Verma UI UX", "UI/UX designer", "UI UX designer", "UX designer", "UI designer", "product designer", "interaction designer", "UI UX designer Bengaluru", "UX designer Bangalore", "product designer Bengaluru", "UI UX designer India", "freelance UI UX designer India", "remote product designer", "design system consultant", "design tokens consultant", "design token architecture", "multi-brand design system", "Figma design system", "design system audit", "UX case study portfolio", "design engineer portfolio", "accessibility WCAG audit", "user research and usability testing"],
+    // Only what the site shows: the roles, the location, and the kinds of work in the case studies.
+    keywords: ["Awanish Verma", "Awanish Verma designer", "Awanish Verma portfolio", "UI/UX designer", "UI UX designer", "UX designer", "UI designer", "product designer", "UI UX designer India", "UI UX designer Patna", "remote UI UX designer", "healthcare UX designer", "mobile app designer", "UX case study portfolio", "Figma design system", "user research and usability testing", "UI/UX designer and data analyst"],
   },
 };

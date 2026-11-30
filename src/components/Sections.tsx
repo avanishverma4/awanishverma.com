@@ -1,3 +1,5 @@
+import { BehanceIcon, EnvelopeIcon, GithubIcon, InstagramIcon, LinkedinIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
 import { profile, socials, testimonials, ui } from "@/content/site";
 import { CopyButton } from "./CopyButton";
 import { ExperienceTimeline } from "./ExperienceTimeline";
@@ -8,12 +10,13 @@ import { button, card, container, interactiveCard, textLink } from "./ui";
 // Adjacent sections' padding adds up: 128px between sections from sm, 80px below.
 const section =`${container} py-10 sm:py-16`;
 const index = (i: number) => String(i + 1).padStart(2, "0");
+const socialIcons: Record<string, typeof GithubIcon> = { GitHub: GithubIcon, LinkedIn: LinkedinIcon, Behance: BehanceIcon, Instagram: InstagramIcon };
 
 export function ProjectsSection() {
   const t = ui.projects;
   return (
     <section id="projects" aria-labelledby="projects-heading" className={section}>
-      <SectionHeader id="projects-heading" index={t.index} label={t.eyebrow} heading={t.heading} emphasis={t.headingEmphasis} />
+      <SectionHeader id="projects-heading" index={t.index} label={t.eyebrow} heading={t.heading} />
       <ProjectGrid />
     </section>
   );
@@ -23,7 +26,7 @@ export function ExperienceSection() {
   const t = ui.experience;
   return (
     <section id="experience" aria-labelledby="experience-heading" className={section}>
-      <SectionHeader id="experience-heading" index={t.index} label={t.eyebrow} heading={t.heading} emphasis={t.headingEmphasis} />
+      <SectionHeader id="experience-heading" index={t.index} label={t.eyebrow} heading={t.heading} />
       <ExperienceTimeline />
     </section>
   );
@@ -33,7 +36,7 @@ export function TestimonialsSection() {
   const t = ui.testimonials;
   return (
     <section id="testimonials" aria-labelledby="testimonials-heading" className={section}>
-      <SectionHeader id="testimonials-heading" index={t.index} label={t.eyebrow} heading={t.heading} emphasis={t.headingEmphasis} />
+      <SectionHeader id="testimonials-heading" index={t.index} label={t.eyebrow} heading={t.heading} />
       <ul className="grid gap-4 md:grid-cols-2">
         {testimonials.map((item) => (
           <li key={item.id} data-reveal>
@@ -58,12 +61,13 @@ export function ContactSection() {
   const t = ui.contact;
   return (
     <section id="contact" aria-labelledby="contact-heading" className={section}>
-      <SectionHeader id="contact-heading" index={t.index} label={t.eyebrow} heading={t.heading} emphasis={t.headingEmphasis} />
+      <SectionHeader id="contact-heading" index={t.index} label={t.eyebrow} heading={t.heading} />
       <div className="grid gap-10 lg:grid-cols-2">
         <div data-reveal className="space-y-6">
           <p className="max-w-xl text-copy-16 text-fg-secondary">{t.intro}</p>
           <div className={`${card} p-5`}>
-            <h3 className="text-heading-14">
+            <h3 className="flex items-center gap-2 text-heading-14">
+              <PikaIcon icon={EnvelopeIcon} size={16} className="text-accent" />
               {t.emailTitle} <span className="font-normal text-fg-secondary">{t.emailNote}</span>
             </h3>
             {/* mailto does nothing for people who use webmail, so the address can also be copied. */}
@@ -90,7 +94,7 @@ export function ContactSection() {
           <ol className="space-y-4">
             {t.services.map((s, i) => (
               <li key={s.title} className="flex gap-4">
-                <span className="font-mono text-label-12 text-fg-secondary">{index(i)}</span>
+                <span className="font-mono text-label-12 text-accent">{index(i)}</span>
                 <div>
                   <h3 className="text-heading-14">{s.title}</h3>
                   <p className="text-copy-14 text-fg-secondary">{s.body}</p>
@@ -102,7 +106,10 @@ export function ContactSection() {
             {socials.map((s) => (
               <li key={s.label}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" data-hover="card" className={`${interactiveCard} flex h-full min-h-11 flex-col p-4`}>
-                  <span className="text-heading-14">{s.label}</span>
+                  <span className="flex items-center gap-2 text-heading-14">
+                    {socialIcons[s.label] && <PikaIcon icon={socialIcons[s.label]} size={16} />}
+                    {s.label}
+                  </span>
                   <span className="text-label-13 text-fg-secondary">{s.note}</span>
                   <span className="sr-only">{ui.newTab}</span>
                 </a>

@@ -1,0 +1,345 @@
+/* DOCTO hero demo (DoctoDemo.tsx). Every rule is scoped under .docto, the Stage's wrapper.
+   Colours are DOCTO's own design system: primary blue 50 #3F51B5, red 50 #F44336, the alert
+   green / yellow / red with their soft tints, title #212121, body #9E9E9E, background #FAFAFA.
+   Sizes are Android screen points (the screen is 412 wide); the Phone scales them. */
+.docto {
+  & .ss-stage {
+    --ss-accent: #3f51b5;
+    --ss-accent-soft: #c5cae9;
+    --dd-blue: #3f51b5;
+    --dd-red: #f44336;
+    --dd-title: #212121;
+    --dd-body: #757575;
+    --dd-bg: #fafafa;
+    --dd-green: #59c857;
+    --dd-green-soft: #c8edc7;
+    --dd-yellow: #f5c24b;
+    --dd-yellow-soft: #ffe9b7;
+    --dd-alert-red: #e9635e;
+    --dd-red-soft: #ffc1bf;
+    overflow: hidden;
+    background: transparent;
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  /* A phone pinned from the top, centred, running off the bottom of the stage. */
+  & .dd-phone {
+    position: absolute;
+    top: 36px;
+    left: 60px;
+  }
+  /* Phone column: one 27px gutter on the top and both sides. */
+  & .ss-stage[data-layout="compact"] .dd-phone {
+    top: 27px;
+    left: 27px;
+  }
+
+  & .dd-list {
+    position: absolute;
+    inset: 0;
+    background: var(--dd-bg);
+    transition: opacity 0.6s ease;
+  }
+  & .dd-list[data-back] {
+    opacity: 0.5;
+  }
+
+  & .dd-greet {
+    position: absolute;
+    top: 72px;
+    left: 20px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 30px;
+    letter-spacing: -0.01em;
+    color: var(--dd-title);
+  }
+
+  /* The day at a glance: the one big number. */
+  & .dd-summary {
+    position: absolute;
+    top: 122px;
+    right: 20px;
+    left: 20px;
+    display: grid;
+    gap: 2px;
+    padding: 16px 18px 18px;
+    border-radius: 16px;
+    background: var(--dd-blue);
+    color: #fff;
+  }
+  & .dd-summary__label {
+    font-size: 15px;
+    line-height: 18px;
+    opacity: 0.85;
+  }
+  & .dd-summary__count {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  & .dd-summary__seen {
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 36px;
+  }
+  & .dd-summary__of {
+    font-size: 15px;
+    opacity: 0.85;
+  }
+  & .dd-meter {
+    --ss-meter-track: rgb(255 255 255 / 0.25);
+    --ss-accent: #fff;
+    margin-top: 10px;
+  }
+
+  & .dd-section {
+    position: absolute;
+    right: 20px;
+    left: 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  & .dd-section--static {
+    position: static;
+  }
+  & .dd-section__title {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--dd-title);
+  }
+  & .dd-section__link {
+    font-size: 15px;
+    line-height: 18px;
+    color: var(--dd-red);
+  }
+
+  /* Patient rows: avatar, name over status and time, three actions in fixed places. */
+  & .dd-row,
+  & .dd-slot {
+    position: absolute;
+    right: 8px;
+    left: 8px;
+    height: 76px;
+  }
+  & .dd-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* The actions keep the same 20pt inset at the right as above and below them. */
+    padding: 0 20px 0 12px;
+    border-radius: 14px;
+    background: var(--dd-bg);
+    transition: background-color 0.3s ease;
+  }
+  & .dd-row[data-done] {
+    background: #eef8ee;
+  }
+  & .dd-row--patient {
+    right: auto;
+    left: auto;
+    margin: 0 8px;
+  }
+  & .dd-row__text {
+    display: grid;
+    flex: 1;
+    gap: 5px;
+    min-width: 0;
+  }
+  & .dd-row__name {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--dd-title);
+  }
+  & .dd-row__sub {
+    display: flex;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 19px;
+    color: var(--dd-body);
+    white-space: nowrap;
+  }
+  & .dd-row[data-done] .dd-row__sub {
+    color: #2e7d32;
+  }
+  & .dd-row--filler .dd-row__text {
+    gap: 9px;
+  }
+
+  & .dd-actions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+  }
+  & .dd-action {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    place-items: center;
+    border-radius: 999px;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      opacity 0.3s ease;
+  }
+  & .dd-action--green {
+    background: var(--dd-green-soft);
+    color: var(--dd-green);
+  }
+  & .dd-action--yellow {
+    background: var(--dd-yellow-soft);
+    color: var(--dd-yellow);
+  }
+  & .dd-action--red {
+    background: var(--dd-red-soft);
+    color: var(--dd-alert-red);
+  }
+  /* Completed: the check becomes solid, the other two step back. */
+  & .dd-actions[data-done] .dd-action--green {
+    background: var(--dd-green);
+    color: #fff;
+  }
+  & .dd-actions[data-done] .dd-action--quiet {
+    opacity: 0.3;
+  }
+
+  /* The patient screen. It sits under the status bar so the Android status icons stay on top. */
+  & .dd-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  & .dd-detail {
+    background: var(--dd-bg);
+  }
+  /* The kit's expanding surface stays on its own layer too, so its text never hops as it lands. */
+  & .ss-expand__content {
+    will-change: transform;
+  }
+  /* Kept on its own layer for good, so the text does not hop as the slide lands. */
+  & .dd-detail__inner {
+    transition: transform 600ms cubic-bezier(0.3, 0.75, 0.1, 1);
+    will-change: transform;
+  }
+  & .dd-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 112px;
+    padding: 48px 20px 0;
+  }
+  & .dd-back {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    margin-left: -8px;
+    color: var(--dd-title);
+  }
+  & .dd-nav__title {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--dd-title);
+  }
+  & .dd-edit {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    color: var(--dd-blue);
+  }
+
+  & .dd-contact {
+    display: grid;
+    gap: 14px;
+    padding: 8px 20px 20px;
+    color: var(--dd-body);
+  }
+  & .dd-contact__line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  & .dd-block {
+    display: grid;
+    gap: 12px;
+    padding: 12px 0 16px 20px;
+  }
+  & .dd-block .dd-section {
+    padding-right: 20px;
+  }
+  & .dd-cards {
+    display: flex;
+    gap: 12px;
+    overflow: hidden;
+  }
+  & .dd-appt {
+    display: grid;
+    flex: none;
+    gap: 4px;
+    width: 116px;
+    padding: 14px;
+    border-radius: 14px;
+    color: var(--dd-title);
+  }
+  & .dd-appt__icon {
+    margin-bottom: 8px;
+  }
+  & .dd-appt__time {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  & .dd-appt__label {
+    font-size: 15px;
+    line-height: 17px;
+  }
+  & .dd-appt--yellow {
+    background: var(--dd-yellow-soft);
+  }
+  & .dd-appt--yellow .dd-appt__icon {
+    color: #c99712;
+  }
+  & .dd-appt--red {
+    background: var(--dd-red-soft);
+  }
+  & .dd-appt--red .dd-appt__icon {
+    color: var(--dd-alert-red);
+  }
+  & .dd-appt--green {
+    background: var(--dd-green-soft);
+  }
+  & .dd-appt--green .dd-appt__icon {
+    color: #3e9c3c;
+  }
+
+  & .dd-rx {
+    display: grid;
+    flex: none;
+    gap: 10px;
+    width: 116px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--dd-blue);
+  }
+  & .dd-rx__paper {
+    display: grid;
+    gap: 6px;
+    height: 72px;
+    padding: 10px;
+    border-radius: 6px;
+    background: #fff;
+    align-content: start;
+  }
+  & .dd-rx__date {
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+  }
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import { ChevronDownIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
@@ -158,16 +160,11 @@ export function ExperienceTimeline() {
                   <span className="ml-auto flex items-center gap-3 font-mono text-label-12 text-fg-secondary">
                     {exp.current && <span className="sr-only">{t.current} </span>}
                     {exp.period}
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      className="size-4 self-center transition-transform duration-300 group-aria-expanded:rotate-180 motion-reduce:transition-none"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
+                    <PikaIcon
+                      icon={ChevronDownIcon}
+                      size={16}
+                      className="self-center transition-transform duration-300 group-aria-expanded:rotate-180 motion-reduce:transition-none"
+                    />
                   </span>
                 </button>
               </h3>

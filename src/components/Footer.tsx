@@ -1,3 +1,5 @@
+import { ArrowUpIcon } from "@pikaicons/core-free";
+import { PikaIcon } from "@pikaicons/react";
 import { nav, profile, socials, ui } from "@/content/site";
 import { SectionLink } from "./SectionLink";
 import { container, eyebrow } from "./ui";
@@ -51,8 +53,8 @@ export function Footer({ home }: { home: boolean }) {
         <div className="flex items-center justify-between border-t border-line-subtle py-4 text-label-13 text-fg-secondary">
           <p>{t.copyright}</p>
           {/* On a case study page the top of the page is its own main content. */}
-          <a href={home ? "#hero" : "#main-content"} aria-label={t.topLabel} className="inline-flex min-h-11 items-center transition-colors hover:text-fg">
-            {t.top} ↑
+          <a href={home ? "#hero" : "#main-content"} aria-label={t.topLabel} className="inline-flex min-h-11 items-center gap-1 transition-colors hover:text-fg">
+            {t.top} <PikaIcon icon={ArrowUpIcon} size={14} />
           </a>
         </div>
       </div>

@@ -57,7 +57,7 @@ export function SkillsSection() {
   const [design, frontend, ...other] = skillGroups;
   return (
     <section id="skills" aria-labelledby="skills-heading" className={`${container} py-10 sm:py-16`}>
-      <SectionHeader id="skills-heading" index={t.index} label={t.eyebrow} heading={t.heading} emphasis={t.headingEmphasis} />
+      <SectionHeader id="skills-heading" index={t.index} label={t.eyebrow} heading={t.heading} />
       <p data-reveal className="max-w-2xl text-copy-16 text-fg-secondary">{t.intro}</p>
       {/* The design group leads at full width; frontend and the supporting tools share the row below at equal height. */}
       <div className="mt-10 grid gap-4 md:grid-cols-2">
