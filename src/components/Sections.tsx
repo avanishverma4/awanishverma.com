@@ -1,6 +1,7 @@
 import { BehanceIcon, EnvelopeIcon, GithubIcon, InstagramIcon, LinkedinIcon } from "@pikaicons/core-free";
 import { PikaIcon } from "@pikaicons/react";
 import { profile, socials, testimonials, ui } from "@/content/site";
+import { Beam } from "./Beam";
 import { CopyButton } from "./CopyButton";
 import { ExperienceTimeline } from "./ExperienceTimeline";
 import { ProjectGrid } from "./Projects";
@@ -40,16 +41,18 @@ export function TestimonialsSection() {
       <ul className="grid gap-4 md:grid-cols-2">
         {testimonials.map((item) => (
           <li key={item.id} data-reveal>
-            <figure className={`${card} h-full p-6`}>
-              <blockquote className="text-pretty text-copy-18 text-fg">“{item.quote}”</blockquote>
-              <figcaption className="mt-4 text-label-14">
-                <span className="font-medium">{item.author}</span>
-                <span className="text-fg-secondary">
-                  {" "}
-                  {item.role}, {item.company}
-                </span>
-              </figcaption>
-            </figure>
+            <Beam hover className="h-full rounded-lg">
+              <figure className={`${card} h-full p-6`}>
+                <blockquote className="text-pretty text-copy-18 text-fg">“{item.quote}”</blockquote>
+                <figcaption className="mt-4 text-label-14">
+                  <span className="font-medium">{item.author}</span>
+                  <span className="text-fg-secondary">
+                    {" "}
+                    {item.role}, {item.company}
+                  </span>
+                </figcaption>
+              </figure>
+            </Beam>
           </li>
         ))}
       </ul>
@@ -65,29 +68,32 @@ export function ContactSection() {
       <div className="grid gap-10 lg:grid-cols-2">
         <div data-reveal className="space-y-6">
           <p className="max-w-xl text-copy-16 text-fg-secondary">{t.intro}</p>
-          <div className={`${card} p-5`}>
-            <h3 className="flex items-center gap-2 text-heading-14">
-              <PikaIcon icon={EnvelopeIcon} size={16} className="text-accent" />
-              {t.emailTitle} <span className="font-normal text-fg-secondary">{t.emailNote}</span>
-            </h3>
-            {/* mailto does nothing for people who use webmail, so the address can also be copied. */}
-            <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-              <a href={`mailto:${profile.email}`} className={`${textLink} inline-flex min-h-11 items-center text-heading-20`}>
-                {profile.email}
-              </a>
-              <CopyButton text={profile.email} label={t.copyEmail} copiedLabel={t.emailCopied} toast={t.emailCopiedToast} className={button("secondary")} />
+          {/* The one card asking for contact, so its beam always runs. */}
+          <Beam className="rounded-lg">
+            <div className={`${card} p-5`}>
+              <h3 className="flex items-center gap-2 text-heading-14">
+                <PikaIcon icon={EnvelopeIcon} size={16} className="text-accent" />
+                {t.emailTitle} <span className="font-normal text-fg-secondary">{t.emailNote}</span>
+              </h3>
+              {/* mailto does nothing for people who use webmail, so the address can also be copied. */}
+              <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <a href={`mailto:${profile.email}`} className={`${textLink} inline-flex min-h-11 items-center text-heading-20`}>
+                  {profile.email}
+                </a>
+                <CopyButton text={profile.email} label={t.copyEmail} copiedLabel={t.emailCopied} toast={t.emailCopiedToast} className={button("secondary")} />
+              </div>
+              <dl className="mt-3 grid grid-cols-2 gap-4 text-copy-14">
+                <div>
+                  <dt className="text-label-13 text-fg-secondary">{t.replyLabel}</dt>
+                  <dd>{t.replyValue}</dd>
+                </div>
+                <div>
+                  <dt className="text-label-13 text-fg-secondary">{t.locationLabel}</dt>
+                  <dd>{profile.location}</dd>
+                </div>
+              </dl>
             </div>
-            <dl className="mt-3 grid grid-cols-2 gap-4 text-copy-14">
-              <div>
-                <dt className="text-label-13 text-fg-secondary">{t.replyLabel}</dt>
-                <dd>{t.replyValue}</dd>
-              </div>
-              <div>
-                <dt className="text-label-13 text-fg-secondary">{t.locationLabel}</dt>
-                <dd>{profile.location}</dd>
-              </div>
-            </dl>
-          </div>
+          </Beam>
           <p className="text-copy-14 text-fg-secondary">{profile.availability}.</p>
         </div>
         <div data-reveal className="space-y-6">

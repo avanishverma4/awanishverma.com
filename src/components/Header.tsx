@@ -21,28 +21,30 @@ export function Header({ home, marked }: { home: boolean; marked: string | null 
       <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-md bg-inverse font-mono text-label-12 font-semibold text-on-inverse">
         {ui.header.monogram}
       </span>
-      {/* The role shows from lg only, so the name stays on one line beside the nav and buttons. */}
-      <span className="whitespace-nowrap text-heading-14">
-        {profile.name} <span className="font-normal text-fg-secondary max-lg:hidden">{ui.header.tagline}</span>
-      </span>
+      <span className="whitespace-nowrap text-heading-14">{profile.name}</span>
     </>
   );
   return (
     <header id="main-header" className="sticky top-0 z-40 border-b border-line bg-nav backdrop-blur">
-      {/* gap-2 below sm: at 320px the brand, theme toggle, CV button and menu only just fit. */}
-      <div className={`${container} flex items-center justify-between gap-2 py-2 sm:gap-4`}>
+      {/* gap-2 below sm: at 320px the brand, theme toggle, CV button and menu only just fit.
+          From md the header is three columns with equal outer tracks, so the section links sit in the
+          true centre of the bar whatever the widths of the brand and the buttons. */}
+      <div className={`${container} flex items-center justify-between gap-2 py-2 sm:gap-4 md:grid md:grid-cols-[1fr_auto_1fr]`}>
         {home ? (
-          <a href="#hero" aria-label={ui.header.brandLabel} className={brandClass}>
+          <a href="#hero" aria-label={ui.header.brandLabel} className={`${brandClass} justify-self-start`}>
             {brand}
           </a>
         ) : (
-          <Link href="/" aria-label={ui.header.homeLabel} className={brandClass}>
+          <Link href="/" aria-label={ui.header.homeLabel} className={`${brandClass} justify-self-start`}>
             {brand}
           </Link>
         )}
 
-        <nav aria-label={ui.header.navLabel} className="flex items-center gap-1">
-          <NavLinks home={home} marked={marked} className="hidden items-center md:flex" linkClassName={navLinkDesktop} />
+        <nav aria-label={ui.header.navLabel} className="hidden md:block">
+          <NavLinks home={home} marked={marked} className="flex items-center" linkClassName={navLinkDesktop} />
+        </nav>
+
+        <div className="flex items-center gap-1 justify-self-end">
           <ThemeToggle />
           {/* Secondary: the hero's "View selected work" is the one primary action in the first viewport. */}
           <ResumeButton title={ui.header.resumeTitle} className={button("secondary")}>
@@ -50,22 +52,25 @@ export function Header({ home, marked }: { home: boolean; marked: string | null 
             <span className="lg:hidden">{ui.header.resumeShort}</span>
           </ResumeButton>
 
-          <MobileMenu
-            openLabel={ui.header.openMenu}
-            closeLabel={ui.header.closeMenu}
-            summaryClassName={`${iconButton} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}
-          >
-            <div id="mobile-navigation" className={`${raisedCard} absolute right-0 mt-2 w-56 p-2 shadow-menu`}>
-              <NavLinks
-                home={home}
-                marked={marked}
-                label={ui.header.mobileNavLabel}
-                linkClassName={`${navLink} w-full hover:bg-card-hover aria-[current=location]:bg-card-hover`}
-              />
-              <ResumeButton className={`${button("secondary")} mt-2 w-full`}>{ui.header.resumeMobile}</ResumeButton>
-            </div>
-          </MobileMenu>
-        </nav>
+          {/* Below md the section links live in this menu, so it carries the navigation landmark there. */}
+          <nav aria-label={ui.header.navLabel} className="md:hidden">
+            <MobileMenu
+              openLabel={ui.header.openMenu}
+              closeLabel={ui.header.closeMenu}
+              summaryClassName={`${iconButton} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}
+            >
+              <div id="mobile-navigation" className={`${raisedCard} absolute right-0 mt-2 w-56 p-2 shadow-menu`}>
+                <NavLinks
+                  home={home}
+                  marked={marked}
+                  label={ui.header.mobileNavLabel}
+                  linkClassName={`${navLink} w-full hover:bg-card-hover aria-[current=location]:bg-card-hover`}
+                />
+                <ResumeButton className={`${button("secondary")} mt-2 w-full`}>{ui.header.resumeMobile}</ResumeButton>
+              </div>
+            </MobileMenu>
+          </nav>
+        </div>
       </div>
     </header>
   );

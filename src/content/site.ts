@@ -66,11 +66,11 @@ export type SkillGroup = { name: string; scope: string; skills: Skill[] };
 
 export const profile = {
   "name": "Awanish Verma",
-  "title": "UI/UX Designer",
+  "title": "UI/UX Designer & Data Analyst",
   "longBio": `I design digital products people enjoy using, and I use data to show whether they work. ${totalExperience} across graphic design, UI/UX, and front-end development, including ${uiuxExperience} in UI/UX: print branding at Skanda Graphics, telemedicine products at i2i TeleSolutions, and today an eLearning and government-jobs platform at Acadlog. Skilled in user research, user flows, wireframes, prototypes, and design systems in Figma and Adobe XD; responsive, accessible builds with React, Next.js, and Tailwind CSS; and data analytics with SQL, Python, Power BI, and Excel, so design decisions start from evidence rather than opinion.`,
   "location": "Patna, India / Remote",
   // The one availability line, used in the hero, contact section, and footer.
-  "availability": "Open to UI/UX, web, and data analyst roles, remote-friendly",
+  "availability": "Available for UI/UX, web, and data analyst roles, including remote",
   "email": "avanishverma4@gmail.com",
   "github": "https://github.com/avanishverma4",
   "linkedin": "https://linkedin.com/in/awanish-verma",
@@ -621,7 +621,6 @@ export const ui = {
   skipLink: "Skip to main content",
   header: {
     monogram: "AV",
-    tagline: profile.title,
     brandLabel: "Awanish Verma — back to top",
     homeLabel: "Awanish Verma — home page",
     navLabel: "Section navigation",
@@ -637,16 +636,16 @@ export const ui = {
   hero: {
     status: profile.availability,
     role: profile.title,
-    // Existing site headline, used as the one line on what he designs.
-    summary: "Complex problems, shaped into clear, human-centered products.",
+    // The one line under the name: what he designs, and how data backs it up.
+    summary: "I turn complex problems into clear, human-centered products, and use data to show they work.",
     facts: [
       { value: totalExperience, label: "Professional experience" },
       { value: uiuxExperience, label: "UI/UX design" },
     ],
     focusLabel: "Focus areas",
     focus: ["User research", "UI/UX design", "Web development", "Data analytics"],
-    primaryCta: "View selected work",
-    secondaryCta: "Open Behance profile",
+    primaryCta: "See case studies",
+    secondaryCta: "Visit Behance",
     connect: "Connect",
     // Hero demo: an animated DOCTO screen (built with the Stageshow kit) from the DOCTO case study,
     // in DOCTO's own colours. The names and times are the sample data on the real DOCTO screens.
@@ -703,9 +702,9 @@ export const ui = {
     capabilities: "Key features",
     findings: "Key findings",
     gallery: "Screens",
-    sourceCode: "View source code",
-    viewBehance: "Open case study on Behance",
-    viewLive: "Open live site",
+    sourceCode: "View code on GitHub",
+    viewBehance: "View on Behance",
+    viewLive: "Visit live site",
     moreNavLabel: "More case studies",
     onThisPage: "On this page",
     previous: "Previous",
@@ -743,7 +742,7 @@ export const ui = {
       "I take on work where design decisions still matter: early product vision, systems that need structure, and teams that need direction. Tell me what you’re building and where it’s stuck. A paragraph is enough to start.",
     emailTitle: "Email",
     emailNote: "No contact form",
-    copyEmail: "Copy email",
+    copyEmail: "Copy email address",
     emailCopied: "Copied",
     emailCopiedToast: "Email copied to clipboard",
     replyLabel: "Reply time",
@@ -817,14 +816,14 @@ export const ui = {
     title: "Page not found",
     heading: "This page isn’t part of the portfolio.",
     body: "The link may be out of date, or the address may be mistyped. All content is on the home page.",
-    home: "Go to home page",
-    work: "View selected work",
+    home: "Back to home",
+    work: "See case studies",
   },
   error: {
     heading: "Something went wrong",
     body: "This page failed to load. Try again, or go to the home page.",
     retry: "Try again",
-    home: "Go to home page",
+    home: "Back to home",
   },
   globalError: {
     title: "Something went wrong — Awanish Verma",

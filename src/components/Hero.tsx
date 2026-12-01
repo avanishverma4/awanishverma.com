@@ -3,6 +3,7 @@ import { PikaIcon } from "@pikaicons/react";
 import Link from "next/link";
 import { profile, ui } from "@/content/site";
 import { DoctoDemo } from "./DoctoDemo";
+import { Beam } from "./Beam";
 import { button, container, eyebrow, subtleLink } from "./ui";
 
 // One 1px-bordered frame split into cells.
@@ -18,10 +19,9 @@ export function Hero() {
     <section id="hero" aria-labelledby="hero-heading" className={`${container} pb-10 pt-10 sm:pb-16 sm:pt-16`}>
       <div className="grid overflow-hidden rounded-lg border border-line lg:grid-cols-12">
         <div className="flex flex-col p-6 sm:p-10 lg:col-span-7 lg:justify-center lg:border-r lg:border-line lg:p-12">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1 text-label-13 text-fg-secondary">
-            <span aria-hidden="true" className="size-2 rounded-full bg-success" />
-            {t.status}
-          </p>
+          <Beam className="w-fit rounded-full">
+            <p className="inline-flex w-fit items-center rounded-full border border-line px-3 py-1 text-label-13 text-fg-secondary">{t.status}</p>
+          </Beam>
           <h1 id="hero-heading" className="mt-8">
             <span className="font-display block text-heading-40 sm:text-heading-56">{profile.name}</span>
             <span className="mt-2 block text-heading-20 text-fg-secondary sm:text-heading-24">{t.role}</span>
